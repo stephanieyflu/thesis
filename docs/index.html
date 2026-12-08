@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimizing Community First Responder Alert Systems</title>
+  <meta name="description" content="A simulation comparing alert rules for community first responder systems responding to out-of-hospital cardiac arrest.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-mark" href="#top">CFR simulation</a>
+      <nav class="nav-links" aria-label="Page">
+        <a href="#problem">Problem</a>
+        <a href="#simulation">Simulation</a>
+        <a href="#method">Method</a>
+        <a href="#design">Design</a>
+        <a href="#results">Results</a>
+        <a href="#implementation">Code</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <h1>Optimizing Community First Responder Alert Systems</h1>
+        <p class="lede">When someone has a cardiac arrest, a nearby volunteer may be able to begin CPR before the ambulance arrives. This simulation explores how an app should decide which volunteers to alert.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/stephanieyflu/thesis">View on GitHub</a>
+          <a href="https://github.com/stephanieyflu/thesis/blob/main/Stephanie%20Lu%20-%20Thesis%20Final%20Report.pdf">Thesis</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="wrap two-col">
+        <div>
+          <p class="kicker">01 - The problem</p>
+          <h2>Who should the alert reach?</h2>
+          <p>Out-of-hospital cardiac arrest happens away from a hospital, and every minute before CPR matters. Community responder apps notify volunteers who may be close enough to help while an ambulance is on the way.</p>
+          <p>The app still has to choose whom to alert. A small group nearby means fewer notifications. A wider search makes an acceptance more likely, but can also send people to a scene after help has already arrived.</p>
+        </div>
+        <div class="card">
+          <svg class="schematic" viewBox="0 0 720 270" role="img" aria-label="Three ways to choose who gets alerted around one incident.">
+            <g fill="none" stroke="#e4dfd6" stroke-width="1.2">
+              <circle cx="120" cy="110" r="80"/>
+              <circle cx="360" cy="110" r="80"/>
+              <circle cx="600" cy="110" r="80"/>
+            </g>
+            <g fill="none" stroke="#1f3b5c">
+              <circle cx="360" cy="110" r="36" stroke-opacity="0.45" stroke-width="1.2"/>
+              <circle cx="600" cy="110" r="30" stroke-opacity="0.55" stroke-width="1.2"/>
+              <circle cx="600" cy="110" r="56" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="4 4"/>
+            </g>
+            <g fill="#c5ced6">
+              <circle cx="72" cy="66" r="5"/><circle cx="168" cy="62" r="5"/><circle cx="80" cy="160" r="5"/><circle cx="170" cy="150" r="5"/>
+              <circle cx="306" cy="60" r="5"/><circle cx="414" cy="162" r="5"/><circle cx="312" cy="158" r="5"/><circle cx="420" cy="70" r="5"/>
+              <circle cx="548" cy="56" r="5"/><circle cx="652" cy="152" r="5"/><circle cx="648" cy="70" r="5"/><circle cx="556" cy="160" r="5"/>
+            </g>
+            <g fill="#c56a32">
+              <circle cx="136" cy="86" r="6"/><circle cx="100" cy="122" r="6"/><circle cx="146" cy="136" r="6"/>
+              <circle cx="376" cy="94" r="6"/>
+              <circle cx="584" cy="98" r="6"/>
+            </g>
+            <g fill="#1f6b4a">
+              <circle cx="112" cy="94" r="6"/>
+              <circle cx="344" cy="126" r="6"/>
+              <circle cx="636" cy="122" r="6"/>
+            </g>
+            <g fill="#1f3b5c">
+              <circle cx="120" cy="110" r="4"/>
+              <circle cx="360" cy="110" r="4"/>
+              <circle cx="600" cy="110" r="4"/>
+            </g>
+            <g font-size="16" font-weight="600" fill="#1c2430" text-anchor="middle">
+              <text x="120" y="226">Nearest group</text>
+              <text x="360" y="226">Fixed radius</text>
+              <text x="600" y="226">Staged search</text>
+            </g>
+            <g font-size="13" fill="#5c6670" text-anchor="middle">
+              <text x="120" y="248">Heartrunner, Mobile Lifesaver</text>
+              <text x="360" y="248">PulsePoint, Momentum</text>
+              <text x="600" y="248">GoodSAM, Hartslagnu</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulation">
+      <div class="wrap">
+        <p class="kicker">02 - Simulation</p>
+        <h2>The same incident, three alert rules.</h2>
+        <p class="intro">All three panels use the same responder locations, so you can see who each rule reaches. Whether someone accepts, and when the ambulance arrives, is drawn separately for each rule.</p>
+        <div class="controls">
+          <select id="sim-env" aria-label="Scenario"></select>
+          <button id="sim-play" type="button">Pause</button>
+          <button id="sim-restart" type="button">Restart</button>
+        </div>
+        <div class="stage" id="sim-stage"></div>
+        <ul class="legend">
+          <li><i class="idle"></i>Not alerted</li>
+          <li><i class="alerted"></i>Alerted, declined</li>
+          <li><i class="accepted"></i>Accepted</li>
+          <li><i class="ambulance"></i>Ambulance</li>
+          <li><i class="incident"></i>Incident</li>
+        </ul>
+        <p class="fine" id="sim-note"></p>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="wrap">
+        <p class="kicker">03 - Method</p>
+        <h2>Simulate one incident, then repeat.</h2>
+        <p class="intro">Each incident is simulated on its own, with every volunteer available. The results are averaged over a million incidents per scenario.</p>
+        <ol class="steps">
+          <li><span>1</span><h3>Place volunteers</h3><p>Volunteers are scattered at random within 1 km of the incident.</p></li>
+          <li><span>2</span><h3>Send alerts</h3><p>The alert rule picks who gets notified. Some rules alert everyone at once, others widen the search every 30 seconds.</p></li>
+          <li><span>3</span><h3>Accept or decline</h3><p>Each alerted volunteer says yes or no, based on the scenario's acceptance rate.</p></li>
+          <li><span>4</span><h3>Travel</h3><p>Volunteers who accept take roughly a minute to get moving, then travel at a randomly drawn speed.</p></li>
+          <li><span>5</span><h3>Ambulance</h3><p>The ambulance arrival time is drawn separately, averaging 5 minutes urban and 10 minutes rural.</p></li>
+          <li><span>6</span><h3>Score</h3><p>Whoever arrives first sets the response time for that incident.</p></li>
+        </ol>
+
+        <h3 class="table-title">The alert rules</h3>
+        <div class="table-wrap">
+          <table class="rules-table">
+            <thead>
+              <tr><th>Rule</th><th>Who gets alerted</th><th>Timing</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Heartrunner</td><td>The nearest 30 volunteers within 1.3 km</td><td><span class="pill">All at once</span></td></tr>
+              <tr><td>Mobile Lifesaver</td><td>The nearest 10 volunteers</td><td><span class="pill">All at once</span></td></tr>
+              <tr><td>GoodSAM</td><td>Up to 3 volunteers within 300 m, then widens out to 3 km until someone accepts</td><td><span class="pill staged">In stages</span></td></tr>
+              <tr><td>Hartslagnu</td><td>Volunteers within 750 m, one at a time, until 5 accept</td><td><span class="pill staged">In stages</span></td></tr>
+              <tr><td>Momentum</td><td>Everyone within 600 m</td><td><span class="pill">All at once</span></td></tr>
+              <tr><td>PulsePoint / myResponder</td><td>Everyone within 400 m</td><td><span class="pill">All at once</span></td></tr>
+              <tr><td>EMS only</td><td>Nobody, the ambulance responds alone</td><td><span class="pill none">Baseline</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="design">
+      <div class="wrap">
+        <p class="kicker">04 - Experimental design</p>
+        <h2>Testing the rules under different conditions.</h2>
+        <p class="intro">Every rule is tested in urban and rural settings, across five responder densities and six acceptance levels. A second set of runs changes how fast volunteers travel.</p>
+        <div class="design-grid">
+          <div class="card pad">
+            <h3>Volunteers available</h3>
+            <table class="counts">
+              <thead><tr><th>Density</th><th class="num">Urban</th><th class="num">Rural</th></tr></thead>
+              <tbody>
+                <tr><td>Low</td><td class="num">10</td><td class="num">3</td></tr>
+                <tr><td>Mid-low</td><td class="num">25</td><td class="num">8</td></tr>
+                <tr><td>Medium</td><td class="num">50</td><td class="num">15</td></tr>
+                <tr><td>Mid-high</td><td class="num">75</td><td class="num">22</td></tr>
+                <tr><td>High</td><td class="num">100</td><td class="num">30</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card pad">
+            <h3>What else changes</h3>
+            <dl class="settings">
+              <div><dt>Chance a volunteer accepts</dt><dd>Six levels, from 6-10% up to 56-60%</dd></div>
+              <div><dt>Volunteer speed</dt><dd>0.6x to 1.4x the normal speed</dd></div>
+              <div><dt>Ambulance time</dt><dd>About 5 min urban, 10 min rural</dd></div>
+              <div><dt>Counts as a success</dt><dd>Someone arrives within 6 minutes</dd></div>
+              <div><dt>Runs per scenario</dt><dd>1,000 x 1,000 incidents</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="wrap">
+        <p class="kicker">05 - Results</p>
+        <h2>The best rule depends on the setting.</h2>
+        <p class="intro">Unless noted, charts show the reference case: low density, a 26-30% acceptance rate, and normal travel speed.</p>
+
+        <article class="result">
+          <div class="result-text">
+            <h3>Time until someone arrives</h3>
+            <p class="takeaway">Alerting volunteers beats waiting for the ambulance alone in both settings.</p>
+            <p>Urban: about 4.50 minutes with the best rules, against 5.00 for EMS alone. Rural: about 8.12 against 10.00.</p>
+            <p>GoodSAM keeps pace with the urban leaders while sending 6.9 alerts instead of 10.</p>
+          </div>
+          <figure><img src="assets/figures/baseline_first_arrival.png" alt="Bar chart of average time until someone arrives, by alert rule, for urban and rural settings."></figure>
+        </article>
+
+        <article class="result">
+          <div class="result-text">
+            <h3>Volunteer arrives first</h3>
+            <p class="takeaway">Volunteers beat the ambulance more often where EMS is slower.</p>
+            <p>The leading rules get a volunteer there first in 25% of urban incidents and 43% of rural ones. The 400 m rule reaches 17% and 10%.</p>
+          </div>
+          <figure><img src="assets/figures/baseline_volunteer_before_ems.png" alt="Bar chart of how often a volunteer arrives before the ambulance, by alert rule."></figure>
+        </article>
+
+        <article class="result">
+          <div class="result-text">
+            <h3>Speed versus alerts sent</h3>
+            <p class="takeaway">Sending more alerts usually gets someone there faster.</p>
+            <p>It also sends more people to scenes where someone is already helping. Across all 60 main scenarios, Heartrunner is fastest or tied for fastest in 47.</p>
+          </div>
+          <figure><img src="assets/figures/baseline_tradeoff.png" alt="Scatter plot of alerts per incident against average time until someone arrives."></figure>
+        </article>
+
+        <article class="result">
+          <div class="result-text">
+            <h3>More volunteers nearby</h3>
+            <p class="takeaway">Every rule improves as more volunteers are available.</p>
+            <p>At the highest density, Heartrunner averages 2.44 minutes urban and 3.19 rural, and a volunteer arrives first in 90% and 99.6% of incidents.</p>
+          </div>
+          <figure><img src="assets/figures/density_sensitivity.png" alt="Line charts of arrival time and volunteer-first rate across five responder densities."></figure>
+        </article>
+
+        <article class="result">
+          <div class="result-text">
+            <h3>Volunteer travel speed</h3>
+            <p class="takeaway">Speed matters more in the rural setting.</p>
+            <p>At medium density, going from 0.6x to 1.4x speed cuts Heartrunner's average from 4.24 to 3.21 minutes urban, and from 6.94 to 4.35 rural. EMS stays flat because only volunteer speed changes.</p>
+          </div>
+          <figure><img src="assets/figures/travel_friction.png" alt="Line charts of arrival time against volunteer travel speed."></figure>
+        </article>
+
+        <article class="result">
+          <div class="result-text">
+            <h3>Reaching the 6-minute mark</h3>
+            <p class="takeaway">Rural incidents rarely get help within 6 minutes.</p>
+            <p>Urban: 83.8% of incidents for the leading rules, against 74.8% for EMS alone. Rural: 24.0% at best, against 5.6%.</p>
+          </div>
+          <figure><img src="assets/figures/coverage_curves.png" alt="Curves showing the share of incidents where someone has arrived, from 5 to 10 minutes."></figure>
+        </article>
+
+        <article class="result">
+          <div class="result-text">
+            <h3>Acceptance and density together</h3>
+            <p class="takeaway">Heartrunner improves when there are more volunteers and when more of them say yes.</p>
+            <p>Each cell shows how often a volunteer arrives first. In dense, high-acceptance rural scenarios it is close to 100%.</p>
+          </div>
+          <figure><img src="assets/figures/acceptance_density_heartrunner.png" alt="Heatmap of how often a Heartrunner volunteer arrives first, by density and acceptance level."></figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="implementation">
+      <div class="wrap">
+        <p class="kicker">06 - Implementation</p>
+        <h2>How the simulation is built.</h2>
+        <p class="intro">Written in Python with NumPy, pandas, SciPy, and Matplotlib. Each part can be run and checked on its own.</p>
+        <div class="code-grid">
+          <div class="card files">
+            <div><code>simulation.py</code><span>Runs each incident: alerts, travel, and outcomes</span></div>
+            <div><code>policies.py</code><span>The alert rules</span></div>
+            <div><code>experiment_grid.py</code><span>The scenarios being tested</span></div>
+            <div><code>run_demo.py</code><span>A quick example that prints a results table</span></div>
+            <div><code>run_thesis_slice.py</code><span>Runs one part of the full experiment</span></div>
+            <div><code>generate_portfolio_assets.py</code><span>Checks the saved results and draws these figures</span></div>
+          </div>
+          <div class="card pad try">
+            <h3>Try it</h3>
+            <pre><code>pip install -r requirements.txt
+python thesis_tools/run_demo.py</code></pre>
+            <p>The full event-level results are several gigabytes, so the repository includes the scenario averages used on this page.</p>
+            <p class="links"><a href="assets/data/scenario_means_main.csv">Main-grid averages</a><a href="assets/data/scenario_means_travel.csv">Travel-grid averages</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <a href="#top">Back to top</a>
+      <span><a href="https://github.com/stephanieyflu/thesis">GitHub</a> &nbsp;/&nbsp; <a href="https://github.com/stephanieyflu/thesis/blob/main/Stephanie%20Lu%20-%20Thesis%20Final%20Report.pdf">Thesis</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/traces.js"></script>
+  <script src="simulation.js"></script>
+</body>
+</html>

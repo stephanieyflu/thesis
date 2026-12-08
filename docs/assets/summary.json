@@ -1,0 +1,323 @@
+{
+  "referenceDefinition": "Urban and rural, density low, acceptance tier acc_v3, speed baseline, EMS preset 5_10. Each cell is the mean of 100 replications of 1,000 incidents.",
+  "reference": [
+    {
+      "environment": "rural",
+      "policy": "HeartRunner",
+      "display": "Heartrunner",
+      "firstArrivalMin": 8.124,
+      "within6Min": 0.239,
+      "alerts": 3.0,
+      "accepted": 0.648,
+      "redundant": 0.221,
+      "volunteerBeforeEms": 0.427,
+      "nRuns": 1000
+    },
+    {
+      "environment": "urban",
+      "policy": "HeartRunner",
+      "display": "Heartrunner",
+      "firstArrivalMin": 4.495,
+      "within6Min": 0.838,
+      "alerts": 10.0,
+      "accepted": 2.159,
+      "redundant": 1.909,
+      "volunteerBeforeEms": 0.25,
+      "nRuns": 1000
+    },
+    {
+      "environment": "rural",
+      "policy": "Mobile Lifesaver",
+      "display": "Mobile Lifesaver",
+      "firstArrivalMin": 8.124,
+      "within6Min": 0.239,
+      "alerts": 3.0,
+      "accepted": 0.648,
+      "redundant": 0.221,
+      "volunteerBeforeEms": 0.427,
+      "nRuns": 1000
+    },
+    {
+      "environment": "urban",
+      "policy": "Mobile Lifesaver",
+      "display": "Mobile Lifesaver",
+      "firstArrivalMin": 4.495,
+      "within6Min": 0.838,
+      "alerts": 10.0,
+      "accepted": 2.159,
+      "redundant": 1.909,
+      "volunteerBeforeEms": 0.25,
+      "nRuns": 1000
+    },
+    {
+      "environment": "rural",
+      "policy": "GoodSAM",
+      "display": "GoodSAM",
+      "firstArrivalMin": 8.119,
+      "within6Min": 0.24,
+      "alerts": 2.962,
+      "accepted": 0.64,
+      "redundant": 0.213,
+      "volunteerBeforeEms": 0.427,
+      "nRuns": 1000
+    },
+    {
+      "environment": "urban",
+      "policy": "GoodSAM",
+      "display": "GoodSAM",
+      "firstArrivalMin": 4.496,
+      "within6Min": 0.838,
+      "alerts": 6.878,
+      "accepted": 1.483,
+      "redundant": 1.235,
+      "volunteerBeforeEms": 0.248,
+      "nRuns": 1000
+    },
+    {
+      "environment": "rural",
+      "policy": "Hartslagnu",
+      "display": "Hartslagnu",
+      "firstArrivalMin": 8.554,
+      "within6Min": 0.236,
+      "alerts": 1.686,
+      "accepted": 0.364,
+      "redundant": 0.069,
+      "volunteerBeforeEms": 0.295,
+      "nRuns": 1000
+    },
+    {
+      "environment": "urban",
+      "policy": "Hartslagnu",
+      "display": "Hartslagnu",
+      "firstArrivalMin": 4.508,
+      "within6Min": 0.838,
+      "alerts": 5.621,
+      "accepted": 1.212,
+      "redundant": 0.971,
+      "volunteerBeforeEms": 0.241,
+      "nRuns": 1000
+    },
+    {
+      "environment": "rural",
+      "policy": "Momentum",
+      "display": "Momentum",
+      "firstArrivalMin": 8.893,
+      "within6Min": 0.216,
+      "alerts": 1.079,
+      "accepted": 0.233,
+      "redundant": 0.027,
+      "volunteerBeforeEms": 0.206,
+      "nRuns": 1000
+    },
+    {
+      "environment": "urban",
+      "policy": "Momentum",
+      "display": "Momentum",
+      "firstArrivalMin": 4.538,
+      "within6Min": 0.836,
+      "alerts": 3.598,
+      "accepted": 0.777,
+      "redundant": 0.553,
+      "volunteerBeforeEms": 0.224,
+      "nRuns": 1000
+    },
+    {
+      "environment": "rural",
+      "policy": "PulsePoint_and_myResponder",
+      "display": "PulsePoint / myResponder",
+      "firstArrivalMin": 9.395,
+      "within6Min": 0.145,
+      "alerts": 0.479,
+      "accepted": 0.104,
+      "redundant": 0.005,
+      "volunteerBeforeEms": 0.099,
+      "nRuns": 1000
+    },
+    {
+      "environment": "urban",
+      "policy": "PulsePoint_and_myResponder",
+      "display": "PulsePoint / myResponder",
+      "firstArrivalMin": 4.64,
+      "within6Min": 0.812,
+      "alerts": 1.599,
+      "accepted": 0.345,
+      "redundant": 0.178,
+      "volunteerBeforeEms": 0.166,
+      "nRuns": 1000
+    },
+    {
+      "environment": "rural",
+      "policy": "EMS only",
+      "display": "EMS only",
+      "firstArrivalMin": 10.001,
+      "within6Min": 0.056,
+      "alerts": 0.0,
+      "accepted": 0.0,
+      "redundant": 0.0,
+      "volunteerBeforeEms": 0.0,
+      "nRuns": 1000
+    },
+    {
+      "environment": "urban",
+      "policy": "EMS only",
+      "display": "EMS only",
+      "firstArrivalMin": 5.0,
+      "within6Min": 0.748,
+      "alerts": 0.0,
+      "accepted": 0.0,
+      "redundant": 0.0,
+      "volunteerBeforeEms": 0.0,
+      "nRuns": 1000
+    }
+  ],
+  "wins": {
+    "mainFirstArrival": {
+      "n_cells": 60,
+      "tied_for_best": {
+        "HeartRunner": 47,
+        "Mobile Lifesaver": 13,
+        "GoodSAM": 5,
+        "Hartslagnu": 1,
+        "Momentum": 7,
+        "PulsePoint_and_myResponder": 0,
+        "EMS only": 0
+      },
+      "strict_best": {
+        "HeartRunner": 34,
+        "Mobile Lifesaver": 0,
+        "GoodSAM": 5,
+        "Hartslagnu": 1,
+        "Momentum": 7,
+        "PulsePoint_and_myResponder": 0,
+        "EMS only": 0
+      }
+    },
+    "mainVolunteerBeforeEms": {
+      "n_cells": 60,
+      "tied_for_best": {
+        "HeartRunner": 51,
+        "Mobile Lifesaver": 13,
+        "GoodSAM": 5,
+        "Hartslagnu": 0,
+        "Momentum": 4,
+        "PulsePoint_and_myResponder": 0,
+        "EMS only": 0
+      },
+      "strict_best": {
+        "HeartRunner": 38,
+        "Mobile Lifesaver": 0,
+        "GoodSAM": 5,
+        "Hartslagnu": 0,
+        "Momentum": 4,
+        "PulsePoint_and_myResponder": 0,
+        "EMS only": 0
+      }
+    },
+    "travelFirstArrival": {
+      "n_cells": 50,
+      "tied_for_best": {
+        "HeartRunner": 38,
+        "Mobile Lifesaver": 8,
+        "GoodSAM": 7,
+        "Hartslagnu": 2,
+        "Momentum": 3,
+        "PulsePoint_and_myResponder": 0,
+        "EMS only": 0
+      },
+      "strict_best": {
+        "HeartRunner": 30,
+        "Mobile Lifesaver": 0,
+        "GoodSAM": 7,
+        "Hartslagnu": 2,
+        "Momentum": 3,
+        "PulsePoint_and_myResponder": 0,
+        "EMS only": 0
+      }
+    },
+    "travelVolunteerBeforeEms": {
+      "n_cells": 50,
+      "tied_for_best": {
+        "HeartRunner": 40,
+        "Mobile Lifesaver": 12,
+        "GoodSAM": 3,
+        "Hartslagnu": 0,
+        "Momentum": 7,
+        "PulsePoint_and_myResponder": 0,
+        "EMS only": 0
+      },
+      "strict_best": {
+        "HeartRunner": 28,
+        "Mobile Lifesaver": 0,
+        "GoodSAM": 3,
+        "Hartslagnu": 0,
+        "Momentum": 7,
+        "PulsePoint_and_myResponder": 0,
+        "EMS only": 0
+      }
+    }
+  },
+  "traces": {
+    "urban": {
+      "seed": 2,
+      "density": "mid_low",
+      "responders": 25,
+      "policies": [
+        {
+          "policy": "HeartRunner",
+          "tFirst": 3.373,
+          "tAmbulance": 3.373,
+          "alerted": 25,
+          "accepted": 7,
+          "firstSource": "ambulance"
+        },
+        {
+          "policy": "GoodSAM",
+          "tFirst": 4.149,
+          "tAmbulance": 4.149,
+          "alerted": 3,
+          "accepted": 1,
+          "firstSource": "ambulance"
+        },
+        {
+          "policy": "PulsePoint_and_myResponder",
+          "tFirst": 3.373,
+          "tAmbulance": 3.373,
+          "alerted": 1,
+          "accepted": 0,
+          "firstSource": "ambulance"
+        }
+      ]
+    },
+    "rural": {
+      "seed": 3,
+      "density": "medium",
+      "responders": 15,
+      "policies": [
+        {
+          "policy": "HeartRunner",
+          "tFirst": 4.985,
+          "tAmbulance": 7.643,
+          "alerted": 15,
+          "accepted": 4,
+          "firstSource": "responder"
+        },
+        {
+          "policy": "GoodSAM",
+          "tFirst": 5.286,
+          "tAmbulance": 5.286,
+          "alerted": 7,
+          "accepted": 1,
+          "firstSource": "ambulance"
+        },
+        {
+          "policy": "PulsePoint_and_myResponder",
+          "tFirst": 7.643,
+          "tAmbulance": 7.643,
+          "alerted": 2,
+          "accepted": 0,
+          "firstSource": "ambulance"
+        }
+      ]
+    }
+  }
+}

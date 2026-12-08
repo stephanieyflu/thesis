@@ -499,6 +499,9 @@ def run_single_event_trace(
 
     current_time = 0.0  # event-relative time for policy logic
     phased_policy = policy_name in {"GoodSAM", "Hartslagnu"}
+    # Minutes after the incident at which each responder is notified.
+    # Used only by the animation trace; arrival math is unchanged.
+    alert_time: dict[int, float] = {}
 
     def dispatch_goodsam_phased():
         # Stage-1: nearest CPR responders within 300m (up to 3). If any accepts
@@ -509,6 +512,8 @@ def run_single_event_trace(
 
         stage1 = [r for r in cpr_group if r.distance_to_event <= 0.3][:3]
         alerted = list(stage1)
+        for rr in stage1:
+            alert_time[rr.id] = 0.0
 
         def accepts_by_time(candidates, t_now):
             count = 0
@@ -527,6 +532,8 @@ def run_single_event_trace(
         t_send = phased_step_minutes
         while t_send <= max_alert_minutes and idx < len(expanded):
             batch = expanded[idx : idx + 3]
+            for rr in batch:
+                alert_time[rr.id] = float(t_send)
             alerted.extend(batch)
             if accepts_by_time(alerted, t_send) >= 1:
                 break
@@ -546,6 +553,7 @@ def run_single_event_trace(
         i = 0
         while t_send <= max_alert_minutes and i < len(nearby):
             alerted.append(nearby[i])
+            alert_time[nearby[i].id] = float(t_send)
             i += 1
             t_send += phased_step_minutes
 
@@ -579,6 +587,8 @@ def run_single_event_trace(
         alerted = policy_func(responders, current_time)
 
     alerted_ids = {r.id for r in alerted}
+    for r in alerted:
+        alert_time.setdefault(r.id, 0.0)
 
     # Ambulance response time is relative to event start.
     if average_conditions:
@@ -679,6 +689,7 @@ def run_single_event_trace(
                 "id": int(r.id),
                 "alerted": alerted_flag,
                 "accepted": accepted_flag,
+                "alert_time_min": None if r.id not in alert_time else float(alert_time[r.id]),
                 "distance": dist,
                 "angle": angle,
                 "start_move_time": start_move_time,

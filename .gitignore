@@ -10,4 +10,12 @@ results
 *.png
 *.gif
 *.pdf
+!/Stephanie Lu - Thesis Final Report.pdf
 assumptions.yaml
+
+# Portfolio page assets are part of the project and should be versioned.
+# Large experiment outputs under results/ and results_final/ stay ignored.
+!docs/assets/**/*.png
+!docs/assets/**/*.gif
+!docs/assets/**/*.csv
+!docs/assets/**/*.json

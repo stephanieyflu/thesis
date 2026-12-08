@@ -2,6 +2,13 @@
 
 Canonical scripts for final thesis reproducibility.
 
+## Portfolio and demo
+
+- Short simulation that prints a table: `python thesis_tools/run_demo.py`
+- Rebuild the project-page figures from cached run-level CSVs: `python thesis_tools/generate_portfolio_assets.py`
+
+The demo does not reproduce the thesis tables. Figure generation expects the run-level files under `results_final/` and checks the reference slice against the thesis baseline table.
+
 ## Most-used commands
 
 - Run all cached/final batches (main + travel):
